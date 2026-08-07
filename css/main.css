@@ -1,0 +1,50 @@
+/* Hiệu ứng xuất hiện mượt mà cho phần kết quả cho form Theo dõi báo cáo */
+.dynamic-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom thanh cuộn riêng cho hộp tra cứu báo cáo */
+#tracker-component::-webkit-scrollbar {
+    width: 6px; /* Độ rộng siêu mảnh chỉ 6px */
+}
+
+/* Phần nền đường chạy của thanh cuộn */
+#tracker-component::-webkit-scrollbar-track {
+    background: transparent; /* Ẩn nền đi cho sạch giao diện */
+    margin: 20px 0; /* Khoảng cách đệm hai đầu để không bị dính sát vào góc bo tròn của hộp */
+}
+
+/* Cục kéo của thanh cuộn */
+#tracker-component::-webkit-scrollbar-thumb {
+    background-color: #10b981; /* Màu xanh lá Emerald đồng điệu với nút bấm */
+    border-radius: 100px; /* Bo tròn hoàn toàn cục kéo */
+}
+
+/* Hiệu ứng khi di chuột vào cục kéo */
+#tracker-component::-webkit-scrollbar-thumb:hover {
+    background-color: #059669; /* Xanh đậm hơn một chút khi rê chuột vào */
+}
+
+/*Trang gửi báo cáo*/
+/* Custom thanh cuộn riêng cho hộp gửi báo cáo */
+#report-main-modal::-webkit-scrollbar {
+    width: 6px; /* Chiều rộng thanh mảnh */
+}
+
+#report-main-modal::-webkit-scrollbar-track {
+    background: transparent; /* Ẩn dải nền */
+    margin: 16px 0; /* Cách biên bo góc modal để tránh lỗi lồi lõm */
+}
+
+#report-main-modal::-webkit-scrollbar-thumb {
+    background-color: #10b981; /* Đồng bộ màu xanh lá Emerald */
+    border-radius: 100px;
+}
+
+#report-main-modal::-webkit-scrollbar-thumb:hover {
+    background-color: #059669; /* Đậm màu hơn khi tương tác */
+}

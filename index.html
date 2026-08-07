@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng chống bạo lực học đường</title>
+
+    <link rel="stylesheet" href="css/User_css/welcome.css"> <!--Link CSS-->
+    
+    <!-- Google Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam:wght@400;500;600;700&display=swap">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            content: [],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Be Vietnam', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+
+    <div class="ticker bg-emerald-600 text-white text-sm py-3 px-4 text-center font-medium tracking-wide">
+        Bạn đang ở trong vùng an toàn - Mọi dữ liệu cá nhân hoàn toàn bảo mật và mã hóa hai đầu
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white/95 shadow-sm sticky top-0 z-50 border-b border-emerald-50 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between gap-4">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 min-w-0">
+                    <div class="w-12 h-12 bg-gradient-to-br from-emerald-600 to-teal-500 text-white rounded-2xl flex items-center justify-center text-2xl font-bold shadow-md">🛡️</div>
+                    <div class="min-w-0">
+                        <h1 class="text-[1.05rem] sm:text-xl font-bold text-gray-900 leading-tight" id="Title">An Toàn Học Đường</h1>
+                        <p class="text-[0.7rem] sm:text-xs text-emerald-600 -mt-0.5">Bảo vệ học sinh Việt Nam</p>
+                    </div>
+                </a>
+
+                <!-- Nút hành động -->
+                <div class="flex items-center gap-3">
+                    <button id="Login" onclick="openAuthModal()" 
+                            class="btn-primary inline-flex items-center justify-center px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-semibold transition shadow-md">
+                        Đăng nhập
+                    </button>
+
+                    <!-- Nút 3 chấm với Dropdown -->
+                    <div class="relative" id="more-menu-wrapper">
+                        <button id="Plus" onclick="toggleMoreMenu()" type="button" aria-label="Tùy chọn khác"
+                            class="w-10 h-10 rounded-full bg-gray-100 hover:bg-emerald-100 flex items-center justify-center text-xl text-gray-600 hover:text-emerald-700 transition font-bold">
+                            ⋯
+                        </button>
+                        <!-- Dropdown -->
+                        <div id="more-dropdown" class="hidden absolute right-0 top-full mt-2 w-52 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 overflow-hidden">
+                            <a href="#about" onclick="closeMoreMenu()" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+                                <span class="text-lg">ℹ️</span> Giới thiệu
+                            </a>
+                            <a href="#commit" onclick="closeMoreMenu()" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+                                <span class="text-lg">🔒</span> Cam kết bảo mật
+                            </a>
+                            <a href="#" onclick="openAuthModal(); closeMoreMenu();" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+                                <span class="text-lg">📞</span> Liên hệ hỗ trợ
+                            </a>
+                            <hr class="border-gray-100 my-1">
+                            <button onclick="openAuthModal(); closeMoreMenu();" class="w-full flex items-center gap-3 px-4 py-3 text-sm text-emerald-700 hover:bg-emerald-50 font-semibold transition">
+                                <span class="text-lg">🔑</span> Đăng nhập hệ thống
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-28" id="about">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <h2 class="hero-text text-5xl md:text-6xl font-bold leading-tight mb-6 drop-shadow-2xl" 
+                style="text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.6);">
+                Môi trường học tập<br>
+                <span class="text-emerald-300">hạnh phúc, không bạo lực</span>
+            </h2>
+            
+            <p class="hero-text text-xl md:text-2xl mb-10 text-gray-100 max-w-2xl mx-auto drop-shadow-xl" 
+            style="text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);">
+                Em gặp khó khăn? Đừng im lặng.<br>Chúng mình luôn ở đây để lắng nghe và bảo vệ em.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <!-- Nút chính -->
+                <button onclick="openAuthModal('report')" 
+                        class="hero-button btn-primary px-10 py-4 bg-white text-emerald-700 font-semibold rounded-3xl text-lg hover:bg-emerald-50 transition shadow-xl">
+                    Báo cáo ẩn danh ngay
+                </button>
+                
+                <!-- Nút thứ hai -->
+                <button onclick="openAuthModal('chatbot')" 
+                    class="hero-button px-10 py-4 bg-violet-600 hover:bg-violet-700 
+                        font-semibold rounded-3xl text-lg transition-all duration-300 text-white 
+                        shadow-[0_8px_30px_rgb(124,58,237,0.4)] hover:shadow-[0_10px_40px_rgb(124,58,237,0.5)]
+                        ring-1 ring-violet-400">
+                    Tâm sự với AI
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cam kết -->
+    <section class="py-20 bg-white" id="commit">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Em không cô đơn</h2>
+                <p class="text-lg text-gray-600">Chúng mình luôn sẵn sàng hỗ trợ em</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card card-hover bg-white border border-gray-100 p-8 rounded-3xl shadow">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mb-6">🔒</div>
+                    <h4 class="text-2xl font-semibold mb-3">100% Ẩn Danh</h4>
+                    <p class="text-gray-600">Không yêu cầu thông tin cá nhân. Toàn bộ dữ liệu được mã hóa hai đầu.</p>
+                </div>
+
+                <div class="card card-hover bg-white border border-gray-100 p-8 rounded-3xl shadow">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mb-6">⚡</div>
+                    <h4 class="text-2xl font-semibold mb-3">Phản hồi nhanh</h4>
+                    <p class="text-gray-600">AI hỗ trợ ngay lập tức. Báo cáo được chuyển đến nhà trường kịp thời.</p>
+                </div>
+
+                <div class="card card-hover bg-white border border-gray-100 p-8 rounded-3xl shadow">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mb-6">⚖️</div>
+                    <h4 class="text-2xl font-semibold mb-3">Công bằng & Minh bạch</h4>
+                    <p class="text-gray-600">Nghe ý kiến hai bên để đưa ra giải pháp tốt nhất cho học sinh.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+    <script src="js/load_components.js"></script>
+
+    <!-- Form đăng nhập -->
+    <div id="auth-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
+            
+            <!-- Đầu trang -->
+            <div class="px-8 pt-6 pb-4 border-b">
+                <h3 class="text-2xl font-bold text-center text-gray-900">Đăng nhập</h3>
+                
+                <!-- Thanh tiến trình -->
+                <div class="mt-6">
+                    <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div id="progress-bar" 
+                            class="h-2 bg-emerald-600 rounded-full transition-all duration-700 ease-out w-1/2"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500 mt-2">
+                        <span id="step-text">Bước 1/2</span>
+                        <span>Thông tin trường học</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form nội dung -->
+            <div class="p-8 min-h-[380px]" id="form-content">
+                
+                <!-- Bước 1: Thông tin trường -->
+                <div id="step-1">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Thành phố / Tỉnh</label>
+                            <select id="city-select" 
+                                    class="input-focus w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none bg-white">
+                                <option value="">Chọn thành phố / tỉnh</option>
+                                <option value="Hanoi">Hà Nội</option>
+                                <option value="HCM">TP. Hồ Chí Minh</option>
+                                <option value="Danang">Đà Nẵng</option>
+                                <option value="Haiphong">Hải Phòng</option>
+                                <option value="Cantho">Cần Thơ</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Trường học</label>
+                            <select id="school-select" 
+                                    class="input-focus w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none bg-white">
+                                <option value="">Chọn trường học</option>
+                                <option value="THCS_ABC">Trường THCS ABC</option>
+                            </select>
+                        </div>
+
+                        <button onclick="nextStep()" 
+                                class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-2xl transition">
+                            Tiếp tục
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bước 2: Tài khoản -->
+                <div id="step-2" class="hidden">
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tên người dùng</label>
+                            <input type="text" id="username" 
+                                class="input-focus w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none" 
+                                placeholder="Nhập tên đăng nhập hoặc mã học sinh">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu</label>
+                            <div class="relative">
+                                <input type="password" id="password" 
+                                    class="input-focus w-full px-5 py-4 pr-12 border border-gray-300 rounded-2xl focus:outline-none" 
+                                    placeholder="Nhập mật khẩu"
+                                    onkeydown="if(event.key==='Enter') loginSubmit()">
+                                <button type="button" onclick="togglePasswordVisibility()" 
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 text-lg transition focus:outline-none"
+                                    title="Hiện/Ẩn mật khẩu">
+                                    <span id="eye-icon">👁️</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thông báo lỗi -->
+                        <div id="login-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-xl">
+                            ❌ Tên đăng nhập hoặc mật khẩu không đúng!
+                        </div>
+
+                        <button onclick="loginSubmit()" id="login-btn"
+                                class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-2xl transition flex items-center justify-center gap-2">
+                            <span id="login-btn-text">Đăng nhập</span>
+                        </button>
+                        
+                        <button onclick="prevStep()" 
+                                class="w-full py-3 text-gray-600 hover:text-gray-800 font-medium transition">
+                            ← Quay lại
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-8 py-5 text-center text-sm text-gray-500 border-t">
+                <button onclick="closeModal()" class="hover:text-red-600 transition">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sự kiện kích hoạt animation cho các thẻ -->
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => observer.observe(card));
+
+        // Nút 3 chấm dropdown
+        function toggleMoreMenu() {
+            document.getElementById('more-dropdown').classList.toggle('hidden');
+        }
+        function closeMoreMenu() {
+            document.getElementById('more-dropdown').classList.add('hidden');
+        }
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('more-menu-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) closeMoreMenu();
+        });
+    </script>
+
+    <!--Code hiệu ứng đăng nhập-->
+    <script>
+        let _redirectAfterLogin = null;
+
+        function openAuthModal(redirectHint) {
+            if (redirectHint) _redirectAfterLogin = redirectHint;
+            document.getElementById('auth-modal').classList.remove('hidden');
+            resetForm();
+        }
+
+        function closeModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+            _redirectAfterLogin = null;
+        }
+
+        let currentStep = 1;
+
+        function resetForm() {
+            currentStep = 1;
+            document.getElementById('step-1').classList.remove('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            const errDiv = document.getElementById('login-error');
+            if (errDiv) errDiv.classList.add('hidden');
+            updateProgress();
+        }
+
+        function nextStep() {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+            currentStep = 2;
+            updateProgress();
+            setTimeout(() => document.getElementById('username').focus(), 100);
+        }
+
+        function prevStep() {
+            document.getElementById('step-1').classList.remove('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            currentStep = 1;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progressBar = document.getElementById('progress-bar');
+            const stepText = document.getElementById('step-text');
+            
+            if (currentStep === 1) {
+                progressBar.style.width = '50%';
+                stepText.textContent = 'Bước 1/2';
+            } else {
+                progressBar.style.width = '100%';
+                stepText.textContent = 'Bước 2/2';
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const pwdInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            if (!pwdInput || !eyeIcon) return;
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                eyeIcon.textContent = '🙈';
+            } else {
+                pwdInput.type = 'password';
+                eyeIcon.textContent = '👁️';
+            }
+        }
+        window.togglePasswordVisibility = togglePasswordVisibility;
+    </script>
+    <script type="module">
+        import { db, ref, get, set, child } from '/js/script.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = localStorage.getItem('currentUser');
+            const role = localStorage.getItem('role');
+            if (currentUser && role) {
+                if (role === 'admin') {
+                    window.location.href = 'Pages/Manage_page/Manage_page.html';
+                } else if (role === 'teacher') {
+                    window.location.href = 'Pages/Admin_page/Admin_page.html';
+                } else if (role === 'parent') {
+                    window.location.href = 'Pages/Parents_page/Parents_page.html';
+                } else {
+                    window.location.href = 'Pages/User_page/User_page.html';
+                }
+            }
+        });
+
+        window.loginSubmit = async function() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errDiv = document.getElementById('login-error');
+            const loginBtn = document.getElementById('login-btn');
+            const loginBtnText = document.getElementById('login-btn-text');
+            
+            if (errDiv) errDiv.classList.add('hidden');
+
+            if (!username || !password) {
+                if (errDiv) {
+                    errDiv.textContent = '⚠️ Vui lòng nhập đầy đủ thông tin!';
+                    errDiv.classList.remove('hidden');
+                }
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtnText.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> Đang đăng nhập...';
+
+            // Xử lý tài khoản Admin cố định
+            if (username === 'admin' && password === 'archisthebest3667') {
+                localStorage.setItem('role', 'admin');
+                localStorage.setItem('currentUser', 'admin');
+                localStorage.setItem('currentUserName', 'Quản trị viên Hệ thống (Admin)');
+                // Đảm bảo admin tồn tại trên Firebase
+                set(ref(db, 'users/admin'), {
+                    name: 'Quản trị viên Hệ thống (Admin)',
+                    role: 'admin',
+                    password: 'archisthebest3667',
+                    phone: '0900000000',
+                    roleClass: 'Ban Quản Trị'
+                }).catch(e => console.log('Firebase seed note:', e));
+
+                window.location.href = 'Pages/Manage_page/Manage_page.html';
+                return;
+            }
+
+            try {
+                const dbRef = ref(db);
+                const snapshot = await get(child(dbRef, `users/${username}`));
+                
+                if (snapshot.exists()) {
+                    const userData = snapshot.val();
+                    if (userData.password === password) {
+                        localStorage.setItem('role', userData.role);
+                        localStorage.setItem('currentUser', username);
+                        localStorage.setItem('currentUserName', userData.name || username);
+
+                        if (userData.role === 'admin') {
+                            window.location.href = `Pages/Manage_page/Manage_page.html?id=${encodeURIComponent(username)}`;
+                        } else if (userData.role === 'teacher') {
+                            localStorage.setItem('UserClass', userData.roleClass || '');
+                            window.location.href = `Pages/Admin_page/Admin_page.html?id=${encodeURIComponent(username)}`;
+                        } else if (userData.role === 'parent') {
+                            window.location.href = `Pages/Parents_page/Parents_page.html?id=${encodeURIComponent(username)}`;
+                        } else {
+                            const redirect = window._redirectAfterLogin;
+                            if (redirect === 'chatbot') {
+                                window.location.href = `Pages/User_page/Chatbot_page.html?id=${encodeURIComponent(username)}`;
+                            } else {
+                                window.location.href = `Pages/User_page/User_page.html?id=${encodeURIComponent(username)}`;
+                            }
+                        }
+                    } else {
+                        if (errDiv) {
+                            errDiv.textContent = '❌ Mật khẩu không chính xác!';
+                            errDiv.classList.remove('hidden');
+                        }
+                    }
+                } else {
+                    if (errDiv) {
+                        errDiv.textContent = '❌ Tài khoản không tồn tại!';
+                        errDiv.classList.remove('hidden');
+                    }
+                }
+            } catch (error) {
+                console.error(error);
+                if (errDiv) {
+                    errDiv.textContent = '❌ Lỗi kết nối! Vui lòng thử lại.';
+                    errDiv.classList.remove('hidden');
+                }
+            } finally {
+                loginBtn.disabled = false;
+                loginBtnText.textContent = 'Đăng nhập';
+            }
+        };
+    </script>
+</body>
+</html>
+

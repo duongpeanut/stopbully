@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang học sinh - SafeSchool</title>
+
+    <link rel="stylesheet" href="/css/User_css/User_page.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/Account_page.css">
+
+    <!-- Google Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam:wght@400;500;600;700&display=swap">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            content: [],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Be Vietnam', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+    <div id="navbar"></div>
+
+    <!-- Thanh tiêu đề -->
+    <div id="page-title" 
+        class="sticky top-0 z-[40] bg-white/50 backdrop-blur-xl py-4 px-4 shadow-sm border-b border-white/50 flex items-center justify-between md:justify-center">
+        
+        <button id="sidebar-toggle" 
+                class="md:absolute md:left-4 w-11 h-11 bg-white border border-gray-100 shadow-sm rounded-2xl flex items-center justify-center text-2xl hover:bg-gray-100 active:bg-gray-200 transition shrink-0">
+            ☰
+        </button>
+
+        <span class="text-xl md:text-2xl font-semibold text-emerald-800 mx-auto md:mx-0">
+            Trang chủ
+        </span>
+        
+        <div class="w-11 h-11 md:hidden"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        
+        <!-- Welcome -->
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold text-gray-900">Chào mừng trở lại, <span id="welcome-name">Bạn</span>! 👋</h2>
+            <p class="text-gray-600 mt-1">Hôm nay là một ngày tốt để lan tỏa sự an toàn ❤️</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white p-6 rounded-3xl shadow card-hover">
+                <div class="text-emerald-600 text-4xl mb-3">📊</div>
+                <h3 class="text-3xl font-bold" id="stat-sent">—</h3>
+                <p class="text-gray-600">Báo cáo đã gửi</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl shadow card-hover">
+                <div class="text-emerald-600 text-4xl mb-3">✅</div>
+                <h3 class="text-3xl font-bold" id="stat-resolved">—</h3>
+                <p class="text-gray-600">Báo cáo đã xử lý</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl shadow card-hover">
+                <div class="text-emerald-600 text-4xl mb-3">🛡️</div>
+                <h3 class="text-3xl font-bold" id="stat-security">100%</h3>
+                <p class="text-gray-600">Tỷ lệ bảo mật</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-gradient-to-br from-emerald-600 to-teal-600 text-white p-8 rounded-3xl">
+                <h3 class="text-2xl font-semibold mb-4">
+                    Bạn muốn báo cáo hôm nay?
+                </h3>
+                <p class="text-emerald-100 text-sm mb-4">Mọi thông tin được bảo mật tuyệt đối.</p>
+                <button
+                    onclick="loadReportForm('modal-container')"
+                    class="quick-btn mt-2 relative overflow-hidden bg-white text-emerald-700 px-8 py-4 rounded-2xl font-semibold">
+                    <span class="relative z-10 flex items-center gap-2">
+                        Gửi báo cáo ẩn danh ngay
+                        <span class="arrow">→</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow">
+                <h3 class="text-xl font-semibold mb-6">Tin tức & Tuyên truyền</h3>
+                <div class="space-y-5">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-2xl">📢</div>
+                        <div>
+                            <p class="font-medium">Cách nhận biết và phòng tránh bắt nạt mạng</p>
+                            <p class="text-sm text-gray-500">2 ngày trước</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl">🧠</div>
+                        <div>
+                            <p class="font-medium">Kỹ năng kiểm soát cảm xúc cho học sinh</p>
+                            <p class="text-sm text-gray-500">5 ngày trước</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-container"></div>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script src="/js/Account.js"></script>
+    <script defer src="/js/load_components.js"></script>
+    <script defer src="/js/navbar.js"></script>
+    <script type="module" src="/js/User_js/Report_component.js"></script>
+    <script type="module" src="/js/User_js/Tracker_component.js"></script>
+    <script type="module" src="/js/Change_password.js"></script>
+    <script src="/js/User_js/Setting.js"></script>
+
+    <script>
+        // Hàm dùng để lấy ID từ URL
+        function getUserIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        // Khi trang vừa tải xong
+        document.addEventListener("DOMContentLoaded", () => {
+            const currentUserId = getUserIdFromUrl();
+
+            if (currentUserId) {
+                // Lưu lại vào localStorage để đồng bộ xuyên suốt phiên làm việc
+                localStorage.setItem('currentUser', currentUserId);
+            } else {
+                // Fallback: Nếu lỡ vào trang mà không có trên URL thì lấy tạm trong localStorage
+                const fallbackId = localStorage.getItem('currentUser');
+                if (!fallbackId) {
+                    // Nếu chưa đăng nhập hoặc mất phiên, đá văng về trang chủ/đăng nhập
+                    window.location.href = "/index.html"; // Điều chỉnh lại đường dẫn về file index.html gốc cho đúng cấu trúc thư mục của bạn
+                }
+            }
+        });
+    </script>
+    <!-- Load tên người dùng thực tế & thống kê từ Firebase -->
+    <script type="module">
+        import { db, ref, onValue } from '/js/script.js';
+
+        const currentUser = localStorage.getItem('currentUser');
+        const currentUserName = localStorage.getItem('currentUserName');
+
+        // Hiển thị tên chào mừng
+        const welcomeEl = document.getElementById('welcome-name');
+        if (welcomeEl && currentUserName) {
+            welcomeEl.textContent = currentUserName;
+        }
+
+        // Tải thống kê báo cáo của user này từ Firebase
+        if (currentUser) {
+            const reportsRef = ref(db, 'reports');
+            onValue(reportsRef, (snapshot) => {
+                if (!snapshot.exists()) {
+                    document.getElementById('stat-sent').textContent = '0';
+                    document.getElementById('stat-resolved').textContent = '0';
+                    return;
+                }
+                const reports = Object.values(snapshot.val());
+                const myReports = reports.filter(r => r.senderId === currentUser);
+                const myResolved = myReports.filter(r => r.status === 'resolved');
+                
+                document.getElementById('stat-sent').textContent = myReports.length;
+                document.getElementById('stat-resolved').textContent = myResolved.length;
+
+                let securityRate = 100;
+                if (myReports.length > 0) {
+                    securityRate = Math.round((myResolved.length / myReports.length) * 100);
+                }
+
+                // Cập nhật lên giao diện
+                document.getElementById('stat-security').textContent = securityRate + '%';
+            });
+        }
+
+                
+    </script>
+
+</body>
+</html>

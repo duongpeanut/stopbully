@@ -1,0 +1,72 @@
+<!-- Ticker -->
+<div class="z-[50] bg-emerald-700 text-white py-4 px-4 text-center text-sm md:text-base font-medium tracking-wider">
+    🛡️ Bạn đang ở trong vùng an toàn - Mọi dữ liệu cá nhân hoàn toàn bảo mật và mã hóa hai đầu
+</div>
+
+<!-- Sidebar bên trái -->
+<aside id="sidebar" class="fixed left-0 top-0 h-screen w-64 bg-white shadow-xl z-50 border-r border-gray-100 flex flex-col -translate-x-full transition-all duration-300 ease-out">
+    
+    <!-- Header Sidebar -->
+    <div class="p-5 border-b flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-emerald-600 text-white rounded-2xl flex items-center justify-center text-2xl font-bold">🏫</div>
+            <div>
+                <h1 class="text-xl font-bold text-gray-900">Trường THCS ABC</h1>
+                <p class="text-xs text-emerald-600">Bảo vệ học sinh</p>
+            </div>
+        </div>
+        
+        <button id="close-sidebar" class="w-8 h-8 flex items-center justify-center text-xl text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded-xl transition">
+            ✕
+        </button>
+    </div>
+
+    <!-- Menu -->
+    <div class="flex-1 p-4 overflow-y-auto">
+        <nav class="space-y-1">
+            <a href="User_page.html" class="sidebar-link flex items-center gap-3 px-5 py-3 rounded-2xl text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-200 active:scale-95">
+                🏠 Trang chủ
+            </a>
+            <a href="Blog.html" class="sidebar-link flex items-center gap-3 px-5 py-3 rounded-2xl text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-200 active:scale-95">
+                📢 Bài tuyên truyền
+            </a>
+            <a onclick="loadReportForm('modal-container')"
+            class="sidebar-link flex items-center gap-3 px-5 py-3 rounded-2xl text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-300 animate-pulse-slow">
+                ✍️ Gửi báo cáo
+            </a>
+            <a onclick="loadTracker('modal-container')" class="sidebar-link flex items-center gap-3 px-5 py-3 rounded-2xl text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-200 active:scale-95">
+                📋 Theo dõi
+            </a>
+            <a href="Chatbot_page.html" class="sidebar-link flex items-center gap-3 px-5 py-3 rounded-2xl text-gray-700 hover:bg-emerald-50 hover:text-emerald-700 transition-all duration-200 active:scale-95">
+                🤖 Tư vấn AI
+            </a>
+        </nav>
+    </div>
+
+    <!-- Nút Thông báo & Cài đặt -->
+    <div class="p-4 border-t space-y-2">
+        <a href="Notification.html" 
+        class="w-full flex items-center gap-3 px-5 py-3 rounded-2xl text-gray-700 hover:bg-gray-100 transition">
+            🛎️ <span class="font-medium">Thông báo</span>
+        </a>
+        <button onclick="loadSetting_Page('modal-container')" 
+                class="w-full flex items-center gap-3 px-5 py-3 rounded-2xl text-gray-700 hover:bg-gray-100 transition">
+            ⚙️ <span class="font-medium">Cài đặt</span>
+        </button>
+    </div>
+
+    <!-- Footer Sidebar -->
+    <div class="p-4 border-t">
+        <button onclick="loadProfileView('modal-container')"
+            class="w-full flex items-center gap-3 px-4 py-3 bg-emerald-50 rounded-2xl transition-all duration-300 hover:bg-emerald-100 hover:shadow-md hover:-translate-y-1 active:scale-95 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+
+            <div class="text-2xl">👤</div>
+
+            <div class="flex-1 text-left">
+                <p class="font-medium text-sm" id="sidebar-user-name">Nguyễn Văn A</p>
+                <p class="text-xs text-gray-500" id="sidebar-user-role">Lớp 9A3</p>
+            </div>
+
+        </button>
+    </div>
+</aside>

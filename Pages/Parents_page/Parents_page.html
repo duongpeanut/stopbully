@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang phụ huynh - SafeSchool</title>
+
+    <link rel="stylesheet" href="/css/User_css/User_page.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/Account_page.css">
+
+    <!-- Google Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam:wght@400;500;600;700&display=swap">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            content: [],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Be Vietnam', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+    <div id="navbar"></div>
+
+    <!-- Thanh tiêu đề -->
+    <div id="page-title" 
+        class="sticky top-0 z-[40] bg-white/70 backdrop-blur-xl py-4 px-4 shadow-sm border-b border-white/60 flex items-center justify-between md:justify-center">
+        
+        <button id="sidebar-toggle" 
+                class="md:absolute md:left-4 w-11 h-11 bg-white border border-gray-100 shadow-sm rounded-2xl flex items-center justify-center text-2xl hover:bg-gray-100 active:bg-gray-200 transition shrink-0">
+            ☰
+        </button>
+
+        <span class="text-xl md:text-2xl font-semibold text-emerald-800 mx-auto md:mx-0">
+            Trang chủ Phụ huynh
+        </span>
+        
+        <div class="w-11 h-11 md:hidden"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        
+        <!-- Welcome -->
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold text-gray-900">Chào mừng, <span id="welcome-name">Quý phụ huynh</span>! 🙏</h2>
+            <p class="text-gray-600 mt-1">Cảm ơn quý phụ huynh đã đồng hành cùng nhà trường trong việc bảo vệ con em chúng ta ❤️</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white p-6 rounded-3xl shadow card-hover">
+                <div class="text-emerald-600 text-4xl mb-3">👦</div>
+                <h3 class="text-xl font-bold" id="linked-student-name">—</h3>
+                <p class="text-gray-600">Con em được liên kết</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl shadow card-hover">
+                <div class="text-emerald-600 text-4xl mb-3">📋</div>
+                <h3 class="text-3xl font-bold" id="total-reports">—</h3>
+                <p class="text-gray-600">Báo cáo liên quan đến con</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl shadow card-hover">
+                <div class="text-emerald-600 text-4xl mb-3">🛡️</div>
+                <h3 class="text-3xl font-bold text-emerald-600" id="safety-status">An toàn</h3>
+                <p class="text-gray-600">Trạng thái hiện tại</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Card Gửi báo cáo -->
+            <div class="bg-gradient-to-br from-emerald-600 to-teal-600 text-white p-8 rounded-3xl">
+                <h3 class="text-2xl font-semibold mb-4">
+                    Bạn lo lắng về con hôm nay?
+                </h3>
+                <p class="text-emerald-100 mb-6 text-sm">
+                    Gửi phản ánh ẩn danh về những vấn đề liên quan đến con em hoặc môi trường học đường.
+                </p>
+                <button
+                    onclick="loadReportForm('modal-container')"
+                    class="quick-btn mt-2 relative overflow-hidden bg-white text-emerald-700 px-8 py-4 rounded-2xl font-semibold">
+                    <span class="relative z-10 flex items-center gap-2">
+                        Gửi phản ánh ngay
+                        <span class="arrow">→</span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Tin tức & Tuyên truyền -->
+            <div class="bg-white p-8 rounded-3xl shadow">
+                <h3 class="text-xl font-semibold mb-6">Tin tức & Hướng dẫn cho phụ huynh</h3>
+                <div class="space-y-5">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-2xl">📢</div>
+                        <div>
+                            <p class="font-medium">Cách nhận biết và phòng ngừa bắt nạt học đường</p>
+                            <p class="text-sm text-gray-500">2 ngày trước</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl">🧠</div>
+                        <div>
+                            <p class="font-medium">Kỹ năng đồng hành cùng con tuổi dậy thì</p>
+                            <p class="text-sm text-gray-500">5 ngày trước</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-container"></div>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script defer src="/js/Parents_js/load_components.js"></script>
+    <script defer src="/js/navbar.js"></script>
+    <script src="/js/Parents_js/Setting_parent.js"></script>
+    <script src="/js/Parents_js/Account_parents.js"></script>
+    <script type="module" src="/js/Parents_js/Report_parent.js"></script>
+
+<!-- Load thông tin phụ huynh, con em và tính tỷ lệ an toàn từ Firebase -->
+    <script type="module">
+        import { db, ref, get, onValue } from '/js/script.js';
+
+        const currentUser = localStorage.getItem('currentUser');
+        const currentUserName = localStorage.getItem('currentUserName');
+
+        // Hiển thị tên chào mừng
+        const welcomeEl = document.getElementById('welcome-name');
+        if (welcomeEl && currentUserName) {
+            welcomeEl.textContent = currentUserName;
+        }
+
+        // Load thông tin con em và báo cáo liên quan
+        if (currentUser) {
+            const usersRef = ref(db, 'users');
+            onValue(usersRef, (usersSnap) => {
+                if (!usersSnap.exists()) return;
+                const users = usersSnap.val();
+                
+                // Tìm danh sách học sinh liên kết với phụ huynh này
+                const linkedStudents = Object.values(users).filter(u => u.linkedParent === currentUser);
+                const studentNameEl = document.getElementById('linked-student-name');
+                if (studentNameEl) {
+                    if (linkedStudents.length > 0) {
+                        studentNameEl.textContent = linkedStudents.map(s => s.name).join(', ');
+                    } else {
+                        studentNameEl.textContent = 'Chưa liên kết';
+                    }
+                }
+
+                // Lấy các ID của con được liên kết
+                const studentIds = Object.keys(users).filter(k => users[k].linkedParent === currentUser);
+
+                // Lắng nghe dữ liệu báo cáo để tính toán số lượng và tỷ lệ an toàn
+                const reportsRef = ref(db, 'reports');
+                onValue(reportsRef, (repSnap) => {
+                    const totalReportsEl = document.getElementById('total-reports');
+                    const safetyStatusEl = document.getElementById('safety-status');
+
+                    if (!repSnap.exists() || studentIds.length === 0) {
+                        if (totalReportsEl) totalReportsEl.textContent = '0';
+                        if (safetyStatusEl) {
+                            safetyStatusEl.textContent = 'An toàn';
+                            safetyStatusEl.className = 'text-3xl font-bold text-emerald-600';
+                        }
+                        return;
+                    }
+
+                    const reports = Object.values(repSnap.val());
+                    // Lọc các báo cáo do con của phụ huynh này gửi
+                    const relatedReports = reports.filter(r => studentIds.includes(r.senderId));
+                    // Lọc các báo cáo đã được xử lý (resolved) của con
+                    const resolvedReports = relatedReports.filter(r => r.status === 'resolved');
+
+                    // Hiển thị tổng số báo cáo liên quan đến con
+                    if (totalReportsEl) {
+                        totalReportsEl.textContent = relatedReports.length;
+                    }
+
+                    // --- TÍNH TỶ LỆ VÀ ĐÁNH GIÁ TRẠNG THÁI AN TOÀN ---
+                    let safetyRate = 100; // Mặc định 100% nếu chưa có đơn hoặc toàn bộ đã xử lý xong
+                    if (relatedReports.length > 0) {
+                        safetyRate = Math.round((resolvedReports.length / relatedReports.length) * 100);
+                    }
+
+                    // Kiểm tra điều kiện dưới 50%
+                    if (safetyStatusEl) {
+                        if (safetyRate < 50 && relatedReports.length > 0) {
+                            safetyStatusEl.textContent = `Chưa an toàn (${safetyRate}%)`;
+                            safetyStatusEl.className = 'text-3xl font-bold text-red-600'; // Đổi sang màu đỏ cảnh báo
+                        } else {
+                            safetyStatusEl.textContent = `An toàn (${safetyRate}%)`;
+                            safetyStatusEl.className = 'text-3xl font-bold text-emerald-600'; // Giữ màu xanh an toàn
+                        }
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
