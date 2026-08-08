@@ -1,7 +1,7 @@
 async function loadSetting_Page(containerId = "modal-container") {
     try {
         // Sử dụng dấu "/" ở đầu để đảm bảo dù đứng ở trang nào cũng load đúng từ thư mục gốc
-        const response = await fetch("/components/Setting_component.html");
+        const response = await fetch("/stopbully/components/Setting_component.html");
         
         if (!response.ok) throw new Error("Không tải được trang cài đặt");
 
@@ -24,7 +24,7 @@ async function loadSetting_Page(containerId = "modal-container") {
 async function loadProfileView(containerId = "modal-container") {
     try {
         // Sử dụng dấu "/" ở đầu để đảm bảo dù đứng ở trang nào cũng load đúng từ thư mục gốc
-        const response = await fetch("/components/Account_component.html");
+        const response = await fetch("/stopbully/components/Account_component.html");
         
         if (!response.ok) throw new Error("Không tải được trang tài khoản người dùng");
 
@@ -47,7 +47,7 @@ async function loadProfileView(containerId = "modal-container") {
 async function loadReportForm(containerId = "modal-container") {
     try {
         // Sử dụng dấu "/" ở đầu để đảm bảo dù đứng ở trang nào cũng load đúng từ thư mục gốc
-        const response = await fetch("/components/Report.html");
+        const response = await fetch("/stopbully/components/Report.html");
         
         if (!response.ok) throw new Error("Không tải được form báo cáo");
 
@@ -70,7 +70,7 @@ async function loadReportForm(containerId = "modal-container") {
 async function loadTracker(containerId = "modal-container") {
     try {
         // Sử dụng dấu "/" ở đầu để đảm bảo dù đứng ở trang nào cũng load đúng từ thư mục gốc
-        const response = await fetch("/components/Tracker.html");
+        const response = await fetch("stopbully/components/Tracker.html");
         
         if (!response.ok) throw new Error("Không tải được form báo cáo");
 
@@ -146,8 +146,8 @@ function closeModal() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    loadComponent("navbar", "components/navbar.html");
-    loadComponent("footer", "components/footer.html");
+    loadComponent("navbar", "stopbully/components/navbar.html");
+    loadComponent("footer", "stopbully/components/footer.html");
 });
 
 // Export các hàm để tất cả các file HTML hoặc thẻ điều hướng gọi được toàn cục

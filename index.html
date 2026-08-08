@@ -357,13 +357,13 @@
             const role = localStorage.getItem('role');
             if (currentUser && role) {
                 if (role === 'admin') {
-                    window.location.href = 'Pages/Manage_page/Manage_page.html';
+                    window.location.href = 'stopbully/Pages/Manage_page/Manage_page.html';
                 } else if (role === 'teacher') {
-                    window.location.href = 'Pages/Admin_page/Admin_page.html';
+                    window.location.href = 'stopbully/Pages/Admin_page/Admin_page.html';
                 } else if (role === 'parent') {
-                    window.location.href = 'Pages/Parents_page/Parents_page.html';
+                    window.location.href = 'stopbully/Pages/Parents_page/Parents_page.html';
                 } else {
-                    window.location.href = 'Pages/User_page/User_page.html';
+                    window.location.href = 'stopbully/Pages/User_page/User_page.html';
                 }
             }
         });
@@ -402,7 +402,7 @@
                     roleClass: 'Ban Quản Trị'
                 }).catch(e => console.log('Firebase seed note:', e));
 
-                window.location.href = 'Pages/Manage_page/Manage_page.html';
+                window.location.href = 'stopbully/Pages/Manage_page/Manage_page.html';
                 return;
             }
 
