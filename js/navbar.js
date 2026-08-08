@@ -62,6 +62,6 @@ window.handleLogout = function() {
     if (confirm('Bạn có chắc muốn đăng xuất khỏi hệ thống?')) {
         localStorage.clear();
         // Redirect to index.html at root
-        window.location.href = '/index.html';
+        window.location.href = '/stopbully/index.html';
     }
 };

@@ -1,4 +1,4 @@
-import { loadArticlesAndCarousel } from '/Data_firebase/Blog_data.js';
+import { loadArticlesAndCarousel } from '/stopbully/Data_firebase/Blog_data.js';
 import { db, ref, set, push, remove, update } from '/stopbully/js/script.js';
 
 // Dữ liệu cho các Slide nổi bật ở trên đầu trang

@@ -2,7 +2,7 @@ import { db, ref, set, storage, storageRef, uploadBytes, getDownloadURL, push } 
 
 // Định nghĩa hàm toàn cục để bên HTML gọi onclick="openSpecialistChatFromReport()" hoạt động chính xác
 window.openSpecialistChatFromReport = function() {
-    window.location.href = '/Pages/User_page/Chatbot_page.html';
+    window.location.href = '/stopbully/Pages/User_page/Chatbot_page.html';
 };
 
 function initReportForm() {
