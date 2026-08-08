@@ -1,4 +1,4 @@
-import { db, ref, onValue } from '/js/script.js';
+import { db, ref, onValue } from '/stopbully/js/script.js';
 
 const categoryMap = {
     'Knowledge': '📘 Kiến thức',

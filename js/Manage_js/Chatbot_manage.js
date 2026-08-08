@@ -1,4 +1,4 @@
-import { db, ref, onValue, push, update, set } from '/js/script.js';
+import { db, ref, onValue, push, update, set } from '/stopbully/js/script.js';
 
 // Elements
 const studentListEl = document.getElementById('student-list');

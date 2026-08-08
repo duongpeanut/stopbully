@@ -1,4 +1,4 @@
-import { db, ref, update } from '/js/script.js';
+import { db, ref, update } from '/stopbully/js/script.js';
 
 window.submitChangePassword = function() {
     const newPass = document.getElementById('new-password-input').value;

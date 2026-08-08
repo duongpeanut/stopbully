@@ -17,7 +17,7 @@ function initProfileComponent() {
         const currentUser = localStorage.getItem('currentUser');
         if (currentUser) {
             try {
-                const { db, ref, get } = await import('/js/script.js');
+                const { db, ref, get } = await import('/stopbully/js/script.js');
                 const snapshot = await get(ref(db, `users/${currentUser}`));
                 if (snapshot.exists()) {
                     const data = snapshot.val();

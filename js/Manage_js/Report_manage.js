@@ -1,4 +1,4 @@
-import { db, ref, onValue, update, remove } from '/js/script.js';
+import { db, ref, onValue, update, remove } from '/stopbully/js/script.js';
 
 let reportsData = [];
 let currentFilter = 'all';
