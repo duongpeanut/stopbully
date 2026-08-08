@@ -1,7 +1,7 @@
 async function loadProfileView(containerId = "modal-container") {
     try {
         // Sử dụng dấu "/" ở đầu để đảm bảo dù đứng ở trang nào cũng load đúng từ thư mục gốc
-        const response = await fetch("/Manage_components/Account_manage.html");
+        const response = await fetch("/stopbully/Manage_components/Account_manage.html");
         
         if (!response.ok) throw new Error("Không tải được trang tài khoản người dùng");
 
@@ -24,7 +24,7 @@ async function loadProfileView(containerId = "modal-container") {
 async function loadSetting_Page(containerId = "modal-container") {
     try {
         // Sử dụng dấu "/" ở đầu để đảm bảo dù đứng ở trang nào cũng load đúng từ thư mục gốc
-        const response = await fetch("/Admin_components/Setting_admin.html");
+        const response = await fetch("/stopbully/Admin_components/Setting_admin.html");
         
         if (!response.ok) throw new Error("Không tải được trang cài đặt");
 
@@ -100,8 +100,8 @@ function closeModal() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    loadComponent("navbar", "Manage_components/navbar.html");
-    loadComponent("footer", "Manage_components/footer.html");
+    loadComponent("navbar", "/stopbully/Manage_components/navbar.html");
+    loadComponent("footer", "/stopbully/Manage_components/footer.html");
 });
 
 // Export các hàm để tất cả các file HTML hoặc thẻ điều hướng gọi được toàn cục
