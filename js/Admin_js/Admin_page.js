@@ -1,5 +1,5 @@
 import { db, ref, onValue, update, push } from '/stopbully/js/script.js';
-import { loadReportsAndTeacherData } from '/Data_firebase/Reports_data.js';
+import { loadReportsAndTeacherData } from '/stopbully/Data_firebase/Reports_data.js';
 
 let allReports = [];
 let activeFilter = 'all';

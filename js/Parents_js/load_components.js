@@ -24,7 +24,7 @@ async function loadReportForm(containerId = "modal-container") {
 async function loadSetting_Page(containerId = "modal-container") {
     try {
         // Sử dụng dấu "/" ở đầu để đảm bảo dù đứng ở trang nào cũng load đúng từ thư mục gốc
-        const response = await fetch("/components/Setting_component.html");
+        const response = await fetch("/stopbully/components/Setting_component.html");
         
         if (!response.ok) throw new Error("Không tải được trang cài đặt");
 

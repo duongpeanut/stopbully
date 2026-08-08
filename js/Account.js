@@ -101,7 +101,7 @@ window.handleLogout = function () {
     localStorage.removeItem('currentUserName');
     localStorage.removeItem('role');
     localStorage.removeItem('roleClass');
-    window.location.href = '/index.html';
+    window.location.href = '/stopbully/index.html';
 };
 
 // Đóng modal
