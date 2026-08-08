@@ -1,5 +1,5 @@
 import { loadArticlesAndCarousel } from '/Data_firebase/Blog_data.js';
-import { db, ref, set, push, remove, update } from '/js/script.js';
+import { db, ref, set, push, remove, update } from '/stopbully/js/script.js';
 
 // Danh sách các bài viết
 let featuredSlides = []

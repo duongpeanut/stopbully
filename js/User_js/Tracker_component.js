@@ -1,4 +1,4 @@
-import { db, ref, get } from '/js/script.js';
+import { db, ref, get } from '/stopbully/js/script.js';
 
 window.togglePinVisibility = function() {
     const pinInput = document.getElementById('pin-code');

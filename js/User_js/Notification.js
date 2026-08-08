@@ -1,4 +1,4 @@
-import { db, ref, onValue, push, remove } from '/js/script.js';
+import { db, ref, onValue, push, remove } from '/stopbully/js/script.js';
 import { loadNotifications } from '/Data_firebase/Notification_data.js';
 
 const listEl = document.getElementById('message-list');

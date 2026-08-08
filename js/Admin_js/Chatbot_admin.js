@@ -1,4 +1,4 @@
-import { db, ref, push, update, onValue } from '/js/script.js';
+import { db, ref, push, update, onValue } from '/stopbully/js/script.js';
 
 const chatBox = document.getElementById('chat-box');
 const chatInput = document.getElementById('chat-input');

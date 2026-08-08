@@ -1,4 +1,4 @@
-import { db, ref, set, get, onValue, remove, child } from '/js/script.js';
+import { db, ref, set, get, onValue, remove, child } from '/stopbully/js/script.js';
 
 window.accountsData = {
     teacher: [],

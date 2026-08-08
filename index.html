@@ -350,20 +350,20 @@
         window.togglePasswordVisibility = togglePasswordVisibility;
     </script>
     <script type="module">
-        import { db, ref, get, set, child } from '/js/script.js';
+        import { db, ref, get, set, child } from '/stopbully/js/script.js';
 
         document.addEventListener('DOMContentLoaded', () => {
             const currentUser = localStorage.getItem('currentUser');
             const role = localStorage.getItem('role');
             if (currentUser && role) {
                 if (role === 'admin') {
-                    window.location.href = 'stopbully/Pages/Manage_page/Manage_page.html';
+                    window.location.href = '/stopbully/Pages/Manage_page/Manage_page.html';
                 } else if (role === 'teacher') {
-                    window.location.href = 'stopbully/Pages/Admin_page/Admin_page.html';
+                    window.location.href = '/stopbully/Pages/Admin_page/Admin_page.html';
                 } else if (role === 'parent') {
-                    window.location.href = 'stopbully/Pages/Parents_page/Parents_page.html';
+                    window.location.href = '/stopbully/Pages/Parents_page/Parents_page.html';
                 } else {
-                    window.location.href = 'stopbully/Pages/User_page/User_page.html';
+                    window.location.href = '/stopbully/Pages/User_page/User_page.html';
                 }
             }
         });
@@ -402,7 +402,7 @@
                     roleClass: 'Ban Quản Trị'
                 }).catch(e => console.log('Firebase seed note:', e));
 
-                window.location.href = 'stopbully/Pages/Manage_page/Manage_page.html';
+                window.location.href = '/stopbully/Pages/Manage_page/Manage_page.html';
                 return;
             }
 
@@ -418,18 +418,18 @@
                         localStorage.setItem('currentUserName', userData.name || username);
 
                         if (userData.role === 'admin') {
-                            window.location.href = `stopbully/Pages/Manage_page/Manage_page.html?id=${encodeURIComponent(username)}`;
+                            window.location.href = `/stopbully/Pages/Manage_page/Manage_page.html?id=${encodeURIComponent(username)}`;
                         } else if (userData.role === 'teacher') {
                             localStorage.setItem('UserClass', userData.roleClass || '');
-                            window.location.href = `stopbull/Pages/Admin_page/Admin_page.html?id=${encodeURIComponent(username)}`;
+                            window.location.href = `/stopbully/Pages/Admin_page/Admin_page.html?id=${encodeURIComponent(username)}`;
                         } else if (userData.role === 'parent') {
-                            window.location.href = "stopbully/Pages/Parents_page/Parents_page.html?id=${encodeURIComponent(username)}`;
+                            window.location.href = `/stopbully/Pages/Parents_page/Parents_page.html?id=${encodeURIComponent(username)}`;
                         } else {
                             const redirect = window._redirectAfterLogin;
                             if (redirect === 'chatbot') {
-                                window.location.href = `stopbully/Pages/User_page/Chatbot_page.html?id=${encodeURIComponent(username)}`;
+                                window.location.href = `/stopbully/Pages/User_page/Chatbot_page.html?id=${encodeURIComponent(username)}`;
                             } else {
-                                window.location.href = `stopbully/Pages/User_page/User_page.html?id=${encodeURIComponent(username)}`;
+                                window.location.href = `/stopbully/Pages/User_page/User_page.html?id=${encodeURIComponent(username)}`;
                             }
                         }
                     } else {

@@ -1,4 +1,4 @@
-import { db, ref, onValue, push, remove } from '/js/script.js';
+import { db, ref, onValue, push, remove } from '/stopbully/js/script.js';
 import { loadNotifications } from '/Data_firebase/Notification_data.js';
 
 // 1. Dữ liệu thông báo (khởi tạo rỗng, sẽ cập nhật từ Firebase)

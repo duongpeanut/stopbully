@@ -35,7 +35,7 @@ function initNavbar() {
     // Cập nhật thông tin người dùng lên sidebar
     const currentUser = localStorage.getItem('currentUser');
     if (currentUser) {
-        import('/js/script.js').then(({ db, ref, get }) => {
+        import('/stopbully/js/script.js').then(({ db, ref, get }) => {
             get(ref(db, `users/${currentUser}`)).then(snapshot => {
                 if (snapshot.exists()) {
                     const data = snapshot.val();

@@ -1,4 +1,4 @@
-import { db, ref, onValue, push, remove } from '/js/script.js';
+import { db, ref, onValue, push, remove } from '/stopbully/js/script.js';
 
 /**
  * Lắng nghe và tải danh sách thông báo từ Firebase theo thời gian thực

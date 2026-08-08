@@ -1,4 +1,4 @@
-import { db, ref, set, storage, storageRef, uploadBytes, getDownloadURL, push } from '/js/script.js';
+import { db, ref, set, storage, storageRef, uploadBytes, getDownloadURL, push } from '/stopbully/js/script.js';
 
 // Định nghĩa hàm toàn cục để bên HTML gọi onclick="openSpecialistChatFromReport()" hoạt động chính xác
 window.openSpecialistChatFromReport = function() {

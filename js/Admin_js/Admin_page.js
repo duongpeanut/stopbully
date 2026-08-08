@@ -1,4 +1,4 @@
-import { db, ref, onValue, update, push } from '/js/script.js';
+import { db, ref, onValue, update, push } from '/stopbully/js/script.js';
 import { loadReportsAndTeacherData } from '/Data_firebase/Reports_data.js';
 
 let allReports = [];
@@ -350,7 +350,7 @@ window.rejectReport = async function() {
         try {
             const reportRef = ref(db, 'reports/' + currentSelectedReportId);
             // Dùng hàm remove từ firebase
-            await import('/js/script.js').then(module => module.remove(reportRef)); // Hoặc gọi trực tiếp hàm remove nếu đã import ở đầu file
+            await import('/stopbully/js/script.js').then(module => module.remove(reportRef)); // Hoặc gọi trực tiếp hàm remove nếu đã import ở đầu file
             
             alert("Đã xóa báo cáo thành công!");
             closeDetailModal();

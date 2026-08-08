@@ -1,4 +1,4 @@
-import { db, ref, push } from '/js/script.js';
+import { db, ref, push } from '/stopbully/js/script.js';
 
 /**
  * Report_parent.js
