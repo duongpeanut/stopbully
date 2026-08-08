@@ -418,18 +418,18 @@
                         localStorage.setItem('currentUserName', userData.name || username);
 
                         if (userData.role === 'admin') {
-                            window.location.href = `Pages/Manage_page/Manage_page.html?id=${encodeURIComponent(username)}`;
+                            window.location.href = `stopbully/Pages/Manage_page/Manage_page.html?id=${encodeURIComponent(username)}`;
                         } else if (userData.role === 'teacher') {
                             localStorage.setItem('UserClass', userData.roleClass || '');
-                            window.location.href = `Pages/Admin_page/Admin_page.html?id=${encodeURIComponent(username)}`;
+                            window.location.href = `stopbull/Pages/Admin_page/Admin_page.html?id=${encodeURIComponent(username)}`;
                         } else if (userData.role === 'parent') {
-                            window.location.href = `Pages/Parents_page/Parents_page.html?id=${encodeURIComponent(username)}`;
+                            window.location.href = "stopbully/Pages/Parents_page/Parents_page.html?id=${encodeURIComponent(username)}`;
                         } else {
                             const redirect = window._redirectAfterLogin;
                             if (redirect === 'chatbot') {
-                                window.location.href = `Pages/User_page/Chatbot_page.html?id=${encodeURIComponent(username)}`;
+                                window.location.href = `stopbully/Pages/User_page/Chatbot_page.html?id=${encodeURIComponent(username)}`;
                             } else {
-                                window.location.href = `Pages/User_page/User_page.html?id=${encodeURIComponent(username)}`;
+                                window.location.href = `stopbully/Pages/User_page/User_page.html?id=${encodeURIComponent(username)}`;
                             }
                         }
                     } else {
